@@ -35,3 +35,25 @@ require "autocmds"
 vim.schedule(function()
   require "mappings"
 end)
+
+if vim.env.ssh_tty then
+  vim.g.clipboard = {
+    name = "osc52",
+    copy = {
+      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+    },
+    paste = {
+      -- pasting via osc 52 is often blocked by terminals for security
+      -- it is usually better to use ctrl+shift+v to paste into the terminal
+      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+    },
+  }
+end
+require("my_config")
+vim.opt.clipboard = "unnamedplus"
+
+vim.lsp.inlay_hint.enable(false)
+
+vim.opt.foldenable = false

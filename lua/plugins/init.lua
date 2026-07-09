@@ -12,7 +12,29 @@ return {
       require "configs.lspconfig"
     end,
   },
+  {
+    "hrsh7th/nvim-cmp",
+    opts = function(_, opts)
+      -- require cmp inside the function so it's available
+      local cmp = require "cmp"
 
+      -- merge your specific mapping into the existing ones
+      opts.mapping["<CR>"] = cmp.mapping.confirm {
+        behavior = cmp.ConfirmBehavior.Insert,
+        select = false,
+      }
+
+      -- update completion settings
+      opts.completion = {
+        completeopt = "menu,menuone,noselect",
+      }
+
+      -- disable preselect
+      opts.preselect = cmp.PreselectMode.None
+
+      return opts
+    end,
+  },
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
