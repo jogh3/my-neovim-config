@@ -44,3 +44,18 @@ vim.cmd("cabbrev install_lsps InstallLsps")
 map("n", "<leader>ti", function()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end, { desc = "toggle inlay hints" })
+
+vim.api.nvim_create_user_command("Snaketocamel", function(opts)
+  local start_line = opts.line1 - 1
+  local end_line = opts.line2
+  local lines = vim.api.nvim_buf_get_lines(0, start_line, end_line, false)
+
+  for i, line in ipairs(lines) do
+    -- Matches an alphanumeric character followed by one or more underscores and a letter
+    lines[i] = line:gsub("(%w)_+(%a)", function(first, second)
+      return first .. second:upper()
+    end)
+  end
+
+  vim.api.nvim_buf_set_lines(0, start_line, end_line, false, lines)
+end, { range = true })

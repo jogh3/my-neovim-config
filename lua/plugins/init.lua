@@ -35,6 +35,15 @@ return {
       return opts
     end,
   },
+  {
+    "mason-org/mason-lspconfig.nvim",
+    lazy = false,
+    dependencies = {
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    opts = {},
+  },
   -- {
   --   "mg979/vim-visual-multi",
   --   lazy = false,
